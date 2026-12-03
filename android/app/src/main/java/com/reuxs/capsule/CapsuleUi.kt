@@ -71,14 +71,16 @@ fun CapsuleOverlay(
     )
     val track = if (settings.musicEnabled) snapshot.nowPlaying?.takeIf { it.hasTrack } else null
 
+    // No outer padding: the overlay window is measured to the capsule itself,
+    // so the clickable area is exactly the pill and nothing else.
     Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+        modifier = modifier,
         contentAlignment = Alignment.TopCenter
     ) {
         AnimatedContent(
             targetState = snapshot.capsuleState,
+            // Let the overlay window resize to the new state immediately.
+            sizeTransform = null,
             transitionSpec = {
                 (
                     fadeIn(tween(180)) +

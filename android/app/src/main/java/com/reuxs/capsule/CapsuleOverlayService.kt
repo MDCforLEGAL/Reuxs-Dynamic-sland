@@ -151,13 +151,14 @@ class CapsuleOverlayService : Service() {
 
     private fun attachOverlay() {
         val settings = SettingsStore.settings.value
+        // The window is exactly the size of the capsule: nothing invisible
+        // surrounds the pill, so taps beside it reach the app underneath.
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
@@ -253,6 +254,7 @@ class CapsuleOverlayService : Service() {
     companion object {
         private const val CHANNEL_ID = "reuxs_capsule"
         private const val NOTIFICATION_ID = 1001
-        private const val BASE_TOP_INSET_DP = 8
+        /** Sits at the very top, on the status bar row (clock / battery). */
+        private const val BASE_TOP_INSET_DP = 0
     }
 }

@@ -112,16 +112,6 @@ class MainActivity : ComponentActivity() {
         runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
     }
 
-    private fun openExternal(url: String) {
-        if (url.isBlank()) return
-        runCatching {
-            startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
-        }
-    }
-
     /** Pins a launcher shortcut that opens this control panel directly. */
     private fun addShortcut() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -202,8 +192,13 @@ class MainActivity : ComponentActivity() {
                 confirmButton = {
                     TextButton(onClick = {
                         askUpdate = false
-                        openExternal(snapshot.update.apkUrl ?: snapshot.update.downloadUrl)
-                    }) { Text("İndir", color = ReuXsColors.Crimson) }
+                        ApkUpdater.install(
+                            context,
+                            snapshot.update.apkUrl,
+                            snapshot.update.latestVersion,
+                            snapshot.update.downloadUrl
+                        )
+                    }) { Text("Güncelle", color = ReuXsColors.Crimson) }
                 },
                 dismissButton = {
                     TextButton(onClick = { askUpdate = false }) {
@@ -686,8 +681,13 @@ class MainActivity : ComponentActivity() {
 
                 if (snapshot.update.available) {
                     Spacer(Modifier.height(8.dp))
-                    PanelButton("v${snapshot.update.latestVersion} APK indir", primary = true) {
-                        openExternal(snapshot.update.apkUrl ?: snapshot.update.downloadUrl)
+                    PanelButton("v${snapshot.update.latestVersion} güncelle", primary = true) {
+                        ApkUpdater.install(
+                            context,
+                            snapshot.update.apkUrl,
+                            snapshot.update.latestVersion,
+                            snapshot.update.downloadUrl
+                        )
                     }
                 }
             }
