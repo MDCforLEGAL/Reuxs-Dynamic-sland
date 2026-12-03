@@ -79,8 +79,6 @@ fun CapsuleOverlay(
     ) {
         AnimatedContent(
             targetState = snapshot.capsuleState,
-            // Let the overlay window resize to the new state immediately.
-            sizeTransform = null,
             transitionSpec = {
                 (
                     fadeIn(tween(180)) +
